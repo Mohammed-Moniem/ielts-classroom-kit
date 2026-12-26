@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One detail further · IELTS speaking pairs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#1b2741;font:18px/1.6 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px}header,footer,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}section{background:white;border-radius:24px;padding:clamp(18px,4vw,40px);margin:1.5rem 0;box-shadow:0 5px 30px #20233709}h1{line-height:1.2;letter-spacing:-.02em}h2{line-height:1.4}button,a{font:inherit;font-weight:650;color:#443293}button{padding:.55em .85em;border-radius:12px;background:#ebe8fe;cursor:pointer;border:none}button:first-child{background:#443293;color:white}button:disabled{opacity:.6}strong{color:#056956}output{font-size:2.4rem;font-variant-numeric:tabular-nums}small{font-weight:700;letter-spacing:.08em}aside{border-inline-start:4px solid #078069;padding-inline-start:1em;margin-block:1em}footer{font-size:.93rem}@media print{button,nav,output{display:none}section{box-shadow:none;border:1px solid}}
+</style>
+<main>
+<header><small>SPOKIO · PAIRS / 01</small><button id="lang">العربية</button></header>
+<h1 id="heading"></h1><p id="steps"></p>
+<section><strong id="count"></strong><h2 id="prompt" lang="en" dir="ltr"></h2><aside id="hints"></aside>
+<nav><output dir="ltr" role="timer" id="clock">1:00</output><b id="phase"></b></nav>
+<nav><button id="start"></button><button id="reset"></button><button id="next"></button></nav></section>
+<h2 id="feedback"></h2><p id="model" lang="en" dir="ltr">“When you said ___, I could picture ___. Could you add one detail about ___?”</p>
+<footer><a id="pdf" href="ielts-30-day-planner.pdf" download></a><a id="more" href="https://spokio.io/teachers"></a></footer>
+</main>
+<script>
+const cards=[
+ ['Describe a time a simple drawing helped you explain something.','Who needed help? What did you draw? What happened next?'],
+ ['Describe a sound that reminds you of home.','When do you hear it? What makes it familiar? How do you feel?'],
+ ['Describe a time you tried a new route.','Where were you going? Why did you change? Would you go that way again?'],
+ ['Describe a skill you practised in short breaks.','What did you use? When did you practise? How did you notice progress?'],
+ ['Describe an object you borrowed and returned.','Who owned it? Why did you need it? What did you learn?'],
+ ['Describe a conversation that changed your plans.','Where did it happen? What did you hear? What did you change?'],
+ ['Describe a small improvement to a public place.','What was missing? Who made the change? Who benefits most?'],
+ ['Describe a tradition you introduced to a friend.','Where did it start? What did you explain? What surprised your friend?'],
+ ['Describe an occasion when you noticed a useful detail.','What were you doing? What stood out? How did you use it?'],
+ ['Describe a time you repaired a misunderstanding.','What went wrong? What did you say? What would you do differently?'],
+ ['Describe something you made for a visitor.','How did you prepare? What was difficult? How did they react?'],
+ ['Describe a decision that saved you time.','Why was time short? What did you change? How did you spend the extra time?']
+];
+const $=id=>document.getElementById(id);
+let ar=false,card=0,stage=0,left=60,end=0;
+const durations=[60,120,45], t=(en,arabic)=>ar?arabic:en;
+function render(){
+ document.documentElement.dir=ar?'rtl':'ltr';document.documentElement.lang=ar?'ar':'en';
+ const labels={lang:t('العربية','English'),heading:t('One detail further','أضف تفصيلاً واحداً'),steps:t('Work in pairs. Plan for one minute, speak for two, then listen to your partner’s feedback. Repeat one sentence and swap roles.','اعمل مع زميل. خطّط لدقيقة وتحدّث لدقيقتين ثم استمع إلى ملاحظاته. أعد جملة واحدة وتبادلا الأدوار.'),count:t('Card ','البطاقة ')+(card+1)+' / '+cards.length,prompt:cards[card][0],hints:cards[card][1],phase:[t('Plan','خطّط'),t('Speak','تحدّث'),t('Respond','قدّم ملاحظة')][stage],start:end?t('Pause','توقّف مؤقتاً'):t('Start','ابدأ'),reset:t('Restart card','أعد البطاقة'),next:t('Next card','البطاقة التالية'),feedback:t('Your turn as a listener','دورك كمستمع'),pdf:t('30-day planner (PDF)','خطة ٣٠ يوماً (PDF)'),more:t('Teacher toolkit','حقيبة المعلّم')};
+ for(const [id,value] of Object.entries(labels))$(id).textContent=value;
+ $('hints').dir='ltr';$('hints').lang='en';
+ $('more').href='https://spokio.io/'+(ar?'ar/':'')+'teachers';
+ $('start').disabled=!left;tickDisplay()
+}
+function tickDisplay(){$('clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
+function restart(){stage=0;end=0;left=60;render()}
+$('lang').onclick=()=>{ar=!ar;render()};
+$('next').onclick=()=>{card=(card+1)%cards.length;restart()};
+$('reset').onclick=restart;
+$('start').onclick=()=>{end=end?0:Date.now()+left*1000;render()};
+setInterval(()=>{if(!end)return;const now=Date.now();while(end<=now&&stage<2){stage++;end+=durations[stage]*1000;render()}left=Math.max(0,Math.ceil((end-now)/1000));if(!left){end=0;render()}tickDisplay()},125);
+render()
+</script></html>
