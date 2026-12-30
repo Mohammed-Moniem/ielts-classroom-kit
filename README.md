@@ -11,4 +11,10 @@ The timer advances automatically. Pause it for an interruption or restart the ca
 
 The activity works offline without a build step, login, tracking, microphone or external scripts. Optional follow-up activities are available in the [Spokio teacher toolkit](https://spokio.io/teachers) and [حقيبة المعلّم](https://spokio.io/ar/teachers).
 
+## Five more pair activities
+
+[Open the printable lessons and answer key](pair-practice.md) for a swimming timetable, a hometown cue card, an opinion paragraph, a spelling exercise and a speaking replay. The questions work on paper, and each activity links to its English and Arabic practice pages.
+
+[خمسة تمارين ثنائية مع الإجابات وشرح بالعربية](pair-practice.md)
+
 MIT licensed. The prompts are unofficial and the activity does not issue scores.
